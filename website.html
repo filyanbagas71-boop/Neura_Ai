@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEURA.AI — Solusi Kecerdasan Buatan untuk Bisnis Masa Depan</title>
+<meta name="description" content="NEURA.AI membantu bisnis Anda bertransformasi dengan chatbot cerdas, computer vision, analitik prediktif, dan otomasi berbasis AI. Konsultasi gratis, implementasi cepat.">
+<meta name="keywords" content="kecerdasan buatan, AI, chatbot, machine learning, otomasi bisnis, computer vision, NLP, analitik prediktif">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="NEURA.AI — Kecerdasan Buatan untuk Bisnis Masa Depan">
+<meta property="og:description" content="Layanan AI premium: chatbot, computer vision, analitik prediktif, dan otomasi proses cerdas.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#05060a;
+    --panel:#0b0e17;
+    --panel-2:#10141f;
+    --line:#1c2230;
+    --cyan:#00e5ff;
+    --blue:#3b82f6;
+    --violet:#8b5cf6;
+    --violet-soft:#a855f7;
+    --ink:#e8ecf3;
+    --ink-dim:#8a93a8;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Sora',sans-serif;letter-spacing:-0.02em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{text-decoration:none;color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  ::selection{background:var(--violet);color:#fff;}
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--void);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),var(--violet));border-radius:10px;}
+
+  /* Utility */
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:inline-flex;align-items:center;gap:8px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 28px;border-radius:999px;font-weight:600;font-size:15px;
+    cursor:pointer;border:1px solid transparent;transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    font-family:'Inter',sans-serif;
+  }
+  .btn-primary{background:linear-gradient(120deg,var(--cyan),var(--blue) 55%,var(--violet));color:#03040a;box-shadow:0 0 0 rgba(0,229,255,0);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px -6px rgba(59,130,246,.55);}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,0.02);}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* NAV */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    backdrop-filter:blur(14px);
+    background:rgba(5,6,10,0.65);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;font-family:'Sora',sans-serif;}
+  .logo-mark{width:30px;height:30px;position:relative;}
+  .logo-mark span{position:absolute;inset:0;border-radius:8px;background:conic-gradient(from 90deg,var(--cyan),var(--violet),var(--cyan));animation:spin 5s linear infinite;}
+  .logo-mark span::after{content:'';position:absolute;inset:3px;background:var(--void);border-radius:6px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .navlinks{display:flex;gap:34px;font-size:14.5px;color:var(--ink-dim);}
+  .navlinks a:hover{color:var(--cyan);}
+  .navcta{display:flex;align-items:center;gap:18px;}
+  .burger{display:none;background:none;border:none;color:var(--ink);font-size:22px;cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding-top:110px;padding-bottom:80px;
+    overflow:hidden;
+  }
+  #net-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;}
+  .hero-glow{
+    position:absolute;width:640px;height:640px;border-radius:50%;
+    background:radial-gradient(circle,rgba(139,92,246,.35),transparent 70%);
+    top:-200px;right:-150px;filter:blur(10px);pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;}
+  .hero h1{font-size:clamp(34px,5vw,58px);font-weight:800;line-height:1.08;}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet-soft));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.lead{margin-top:22px;font-size:17.5px;color:var(--ink-dim);max-width:520px;}
+  .hero-actions{display:flex;gap:16px;margin-top:34px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:36px;margin-top:52px;}
+  .hero-stats div b{display:block;font-family:'Sora',sans-serif;font-size:24px;color:var(--ink);}
+  .hero-stats div span{font-size:12.5px;color:var(--ink-dim);font-family:'JetBrains Mono',monospace;}
+
+  /* Neural core signature element */
+  .core-wrap{position:relative;display:flex;align-items:center;justify-content:center;height:440px;}
+  .core{
+    position:relative;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #1a2436, #05070c 70%);
+    box-shadow:0 0 60px rgba(0,229,255,.25), inset 0 0 50px rgba(139,92,246,.25);
+    animation:pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 60px rgba(0,229,255,.2), inset 0 0 50px rgba(139,92,246,.2);}50%{box-shadow:0 0 90px rgba(0,229,255,.4), inset 0 0 70px rgba(139,92,246,.4);}}
+  .ring{position:absolute;border:1px solid var(--line);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);}
+  .ring.r1{width:300px;height:300px;border-color:rgba(0,229,255,.3);animation:spin 14s linear infinite;}
+  .ring.r2{width:380px;height:380px;border-color:rgba(139,92,246,.25);animation:spin 22s linear infinite reverse;}
+  .ring i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);top:-4px;left:calc(50% - 4px);}
+  .ring.r2 i{background:var(--violet-soft);box-shadow:0 0 10px var(--violet-soft);}
+
+  /* SECTION generic */
+  section{padding:110px 0;position:relative;scroll-margin-top:90px;}
+  main > section:first-of-type{scroll-margin-top:0;}
+  .sec-head{max-width:640px;margin-bottom:56px;}
+  .sec-head h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;}
+  .sec-head p{color:var(--ink-dim);margin-top:14px;font-size:16px;}
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .service-card{
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:30px;
+    transition:border-color .3s ease, transform .3s ease;
+    position:relative;overflow:hidden;
+  }
+  .service-card::before{
+    content:'';position:absolute;inset:0;opacity:0;transition:opacity .35s ease;
+    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%), rgba(0,229,255,.12), transparent 60%);
+  }
+  .service-card:hover::before{opacity:1;}
+  .service-card:hover{transform:translateY(-6px);border-color:rgba(0,229,255,.4);}
+  .service-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(139,92,246,.15));margin-bottom:20px;}
+  .service-card h3{font-size:19px;margin-bottom:10px;}
+  .service-card p{color:var(--ink-dim);font-size:14.5px;}
+  .service-tag{margin-top:16px;display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--violet-soft);letter-spacing:.05em;}
+
+  /* ABOUT / illustration */
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center;}
+  .about-visual{position:relative;height:420px;}
+  .about ul{margin-top:26px;display:grid;gap:14px;}
+  .about ul li{display:flex;gap:12px;color:var(--ink-dim);font-size:15px;align-items:flex-start;}
+  .about ul li::before{content:'';flex:0 0 auto;width:6px;height:6px;border-radius:50%;margin-top:8px;background:var(--cyan);box-shadow:0 0 8px var(--cyan);}
+
+  /* ARTICLES */
+  .articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .article-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;transition:transform .3s ease, border-color .3s ease;display:flex;flex-direction:column;
+  }
+  .article-card:hover{transform:translateY(-6px);border-color:rgba(139,92,246,.45);}
+  .article-thumb{height:150px;position:relative;overflow:hidden;}
+  .article-body{padding:24px;flex:1;display:flex;flex-direction:column;}
+  .article-meta{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--cyan);display:flex;gap:10px;margin-bottom:10px;}
+  .article-body h3{font-size:17.5px;margin-bottom:10px;}
+  .article-body p{color:var(--ink-dim);font-size:14px;flex:1;}
+  .article-link{margin-top:16px;font-size:13.5px;font-weight:600;color:var(--violet-soft);}
+
+  /* FAQ */
+  .faq-list{max-width:800px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;color:var(--ink);
+    font-family:'Sora',sans-serif;font-size:17px;font-weight:600;padding:22px 0;
+    display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+  }
+  .faq-q .plus{font-size:20px;color:var(--cyan);transition:transform .3s ease;font-family:'JetBrains Mono',monospace;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-a p{color:var(--ink-dim);font-size:14.5px;padding-bottom:22px;max-width:640px;}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;}
+  .contact-info h2{font-size:clamp(26px,3vw,36px);margin-bottom:16px;}
+  .contact-info p{color:var(--ink-dim);margin-bottom:28px;}
+  .contact-detail{display:flex;gap:12px;margin-bottom:16px;font-size:14.5px;color:var(--ink-dim);align-items:center;}
+  .contact-detail b{color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:13px;}
+  form{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px;
+    display:grid;gap:18px;
+  }
+  .field{display:grid;gap:8px;}
+  .field label{font-size:13px;color:var(--ink-dim);font-family:'JetBrains Mono',monospace;}
+  .field input,.field textarea{
+    background:var(--void);border:1px solid var(--line);border-radius:10px;padding:13px 14px;
+    color:var(--ink);font-family:'Inter',sans-serif;font-size:14.5px;resize:vertical;
+    transition:border-color .25s ease, box-shadow .25s ease;
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12);}
+  .form-msg{font-size:13.5px;padding:12px 14px;border-radius:10px;display:none;}
+  .form-msg.show{display:block;}
+  .form-msg.ok{background:rgba(0,229,255,.08);color:var(--cyan);border:1px solid rgba(0,229,255,.3);}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);padding:50px 0 30px;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;}
+  .footer-cols{display:flex;gap:70px;flex-wrap:wrap;}
+  .footer-col h4{font-size:13.5px;margin-bottom:16px;color:var(--ink-dim);font-family:'JetBrains Mono',monospace;letter-spacing:.05em;}
+  .footer-col a{display:block;font-size:14px;color:var(--ink-dim);margin-bottom:10px;}
+  .footer-col a:hover{color:var(--cyan);}
+  .footer-bottom{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--ink-dim);font-size:13px;flex-wrap:wrap;gap:10px;}
+
+  /* CHATBOT WIDGET */
+  #chat-toggle{
+    position:fixed;bottom:26px;right:26px;z-index:200;
+    width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 26px -6px rgba(139,92,246,.6);
+    transition:transform .25s ease;
+  }
+  #chat-toggle:hover{transform:scale(1.06);}
+  #chat-toggle svg{width:26px;height:26px;}
+  #chat-panel{
+    position:fixed;bottom:98px;right:26px;z-index:200;
+    width:340px;max-width:calc(100vw - 40px);height:440px;
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    display:flex;flex-direction:column;overflow:hidden;
+    box-shadow:0 24px 60px -12px rgba(0,0,0,.6);
+    transform:translateY(16px) scale(.98);opacity:0;pointer-events:none;
+    transition:all .3s ease;
+  }
+  #chat-panel.open{transform:translateY(0) scale(1);opacity:1;pointer-events:auto;}
+  .chat-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:var(--panel-2);}
+  .chat-dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 1.6s infinite;}
+  @keyframes blink{50%{opacity:.3;}}
+  .chat-head b{font-size:14.5px;font-family:'Sora',sans-serif;}
+  .chat-head span{font-size:11.5px;color:var(--ink-dim);display:block;}
+  .chat-body{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+  .msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:13.8px;line-height:1.45;}
+  .msg.bot{background:var(--panel-2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px;}
+  .msg.user{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
+  .typing{display:flex;gap:4px;align-self:flex-start;padding:12px 14px;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;border-bottom-left-radius:4px;}
+  .typing span{width:6px;height:6px;border-radius:50%;background:var(--ink-dim);animation:tdot 1.2s infinite;}
+  .typing span:nth-child(2){animation-delay:.2s;}
+  .typing span:nth-child(3){animation-delay:.4s;}
+  @keyframes tdot{0%,60%,100%{opacity:.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-3px);}}
+  .chat-input{display:flex;border-top:1px solid var(--line);padding:10px;gap:8px;}
+  .chat-input input{flex:1;background:var(--void);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:13.5px;}
+  .chat-input input:focus{outline:none;border-color:var(--cyan);}
+  .chat-input button{background:linear-gradient(135deg,var(--cyan),var(--violet));border:none;border-radius:10px;width:40px;color:#03040a;cursor:pointer;font-weight:700;}
+
+  @media (max-width:900px){
+    .navlinks{display:none;}
+    .burger{display:block;}
+    .hero-inner{grid-template-columns:1fr;}
+    .core-wrap{height:280px;}
+    .services-grid,.articles-grid{grid-template-columns:1fr 1fr;}
+    .about,.contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .services-grid,.articles-grid{grid-template-columns:1fr;}
+    .hero-stats{gap:22px;}
+    #chat-panel{right:16px;left:16px;width:auto;}
+    #chat-toggle{right:16px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><div class="logo-mark"><span></span></div>NEURA.AI</div>
+    <div class="navlinks">
+      <a href="#beranda">Beranda</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#artikel">Artikel</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+    <div class="navcta">
+      <a href="#kontak" class="btn btn-primary" style="padding:11px 22px;font-size:14px;">Konsultasi Gratis</a>
+      <button class="burger" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="beranda" class="hero">
+    <canvas id="net-canvas" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">Neural Intelligence Platform</div>
+        <h1>Kecerdasan Buatan yang <span class="grad">Berpikir Secepat</span> Bisnis Anda Bergerak</h1>
+        <p class="lead">NEURA.AI merancang sistem AI kustom — dari chatbot cerdas hingga analitik prediktif — yang terintegrasi langsung ke alur kerja tim Anda, tanpa kerumitan teknis yang berlebihan.</p>
+        <div class="hero-actions">
+          <a href="#kontak" class="btn btn-primary">Mulai Konsultasi →</a>
+          <a href="#layanan" class="btn btn-ghost">Lihat Layanan</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>120+</b><span>PROYEK AI SELESAI</span></div>
+          <div><b>98%</b><span>KEPUASAN KLIEN</span></div>
+          <div><b>24/7</b><span>DUKUNGAN SISTEM</span></div>
+        </div>
+      </div>
+      <div class="core-wrap" aria-hidden="true">
+        <div class="ring r2"><i></i></div>
+        <div class="ring r1"><i></i></div>
+        <div class="core"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="layanan">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Layanan Kami</div>
+        <h2>Solusi AI Menyeluruh untuk Setiap Kebutuhan Bisnis</h2>
+        <p>Setiap layanan dirancang modular — gunakan satu solusi atau gabungkan beberapa untuk transformasi penuh.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal" data-tilt>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.6"><path d="M12 2v4M12 18v4M4 12H2M22 12h-2M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <h3>Chatbot &amp; Asisten Virtual</h3>
+          <p>Chatbot berbasis NLP yang memahami konteks percakapan, terintegrasi ke website, WhatsApp, dan sistem CRM Anda.</p>
+          <span class="service-tag">/ NLP ENGINE</span>
+        </div>
+        <div class="service-card reveal" data-tilt>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+          <h3>Computer Vision</h3>
+          <p>Deteksi objek, pengenalan wajah, dan analisis visual real-time untuk keamanan, retail, dan manufaktur.</p>
+          <span class="service-tag">/ VISION MODEL</span>
+        </div>
+        <div class="service-card reveal" data-tilt>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 4 5-8"/></svg></div>
+          <h3>Analitik Prediktif</h3>
+          <p>Model prediksi permintaan, risiko, dan perilaku pelanggan berdasarkan data historis perusahaan Anda.</p>
+          <span class="service-tag">/ PREDICTIVE ML</span>
+        </div>
+        <div class="service-card reveal" data-tilt>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.6"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2z"/></svg></div>
+          <h3>Otomasi Proses Cerdas</h3>
+          <p>Otomatisasi tugas repetitif dengan agen AI yang belajar dari pola kerja tim Anda dari waktu ke waktu.</p>
+          <span class="service-tag">/ AUTOMATION AGENT</span>
+        </div>
+        <div class="service-card reveal" data-tilt>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.6"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 4-6"/></svg></div>
+          <h3>Natural Language Processing</h3>
+          <p>Ringkasan dokumen otomatis, klasifikasi teks, dan ekstraksi informasi dari data tidak terstruktur.</p>
+          <span class="service-tag">/ LANGUAGE AI</span>
+        </div>
+        <div class="service-card reveal" data-tilt>
+          <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.6"><path d="M12 3l8 4v6c0 4.5-3.4 7.7-8 9-4.6-1.3-8-4.5-8-9V7l8-4z"/></svg></div>
+          <h3>Integrasi AI Kustom</h3>
+          <p>Bangun model AI eksklusif yang dilatih dengan data internal, dijalankan aman di infrastruktur pilihan Anda.</p>
+          <span class="service-tag">/ CUSTOM MODEL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / ILLUSTRATION -->
+  <section id="tentang">
+    <div class="wrap about">
+      <div class="reveal">
+        <div class="eyebrow">Mengapa NEURA.AI</div>
+        <h2>Sistem AI yang Dibangun untuk Dipahami, Bukan Sekadar Digunakan</h2>
+        <p style="color:var(--ink-dim);margin-top:16px;">Kami percaya adopsi AI yang sukses dimulai dari transparansi. Tim kami bekerja langsung dengan Anda untuk merancang sistem yang bisa dijelaskan, diaudit, dan ditingkatkan seiring waktu.</p>
+        <ul>
+          <li>Implementasi dalam hitungan minggu, bukan bulan</li>
+          <li>Model dilatih khusus dengan data dan konteks bisnis Anda</li>
+          <li>Dukungan teknis dan pemantauan performa berkelanjutan</li>
+          <li>Keamanan data tingkat enterprise di setiap tahap</li>
+        </ul>
+      </div>
+      <div class="about-visual reveal" aria-hidden="true">
+        <svg viewBox="0 0 400 400" width="100%" height="100%">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00e5ff"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#g1)" stroke-width="1.2" opacity="0.8">
+            <line x1="200" y1="60" x2="90" y2="150"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3s" repeatCount="indefinite"/></line>
+            <line x1="200" y1="60" x2="310" y2="150"><animate attributeName="opacity" values="0.9;0.2;0.9" dur="3.4s" repeatCount="indefinite"/></line>
+            <line x1="90" y1="150" x2="90" y2="260"><animate attributeName="opacity" values="0.3;0.8;0.3" dur="2.6s" repeatCount="indefinite"/></line>
+            <line x1="310" y1="150" x2="310" y2="260"><animate attributeName="opacity" values="0.8;0.3;0.8" dur="2.8s" repeatCount="indefinite"/></line>
+            <line x1="90" y1="150" x2="200" y2="200"><animate attributeName="opacity" values="0.4;0.9;0.4" dur="3.2s" repeatCount="indefinite"/></line>
+            <line x1="310" y1="150" x2="200" y2="200"><animate attributeName="opacity" values="0.9;0.4;0.9" dur="3.6s" repeatCount="indefinite"/></line>
+            <line x1="200" y1="200" x2="90" y2="260"><animate attributeName="opacity" values="0.3;0.8;0.3" dur="2.9s" repeatCount="indefinite"/></line>
+            <line x1="200" y1="200" x2="310" y2="260"><animate attributeName="opacity" values="0.8;0.3;0.8" dur="3.1s" repeatCount="indefinite"/></line>
+            <line x1="90" y1="260" x2="200" y2="330"><animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.4s" repeatCount="indefinite"/></line>
+            <line x1="310" y1="260" x2="200" y2="330"><animate attributeName="opacity" values="0.9;0.5;0.9" dur="2.7s" repeatCount="indefinite"/></line>
+          </g>
+          <g fill="#00e5ff">
+            <circle cx="200" cy="60" r="7"><animate attributeName="r" values="6;9;6" dur="2s" repeatCount="indefinite"/></circle>
+          </g>
+          <g fill="#8b5cf6">
+            <circle cx="90" cy="150" r="6"/><circle cx="310" cy="150" r="6"/>
+            <circle cx="200" cy="200" r="8"/>
+            <circle cx="90" cy="260" r="6"/><circle cx="310" cy="260" r="6"/>
+          </g>
+          <g fill="#00e5ff" opacity="0.9">
+            <circle cx="200" cy="330" r="7"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section id="artikel">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Wawasan Teknologi</div>
+        <h2>Artikel &amp; Riset Terbaru Seputar AI</h2>
+        <p>Perspektif tim kami tentang tren, riset, dan penerapan kecerdasan buatan di industri.</p>
+      </div>
+      <div class="articles-grid">
+        <article class="article-card reveal">
+          <div class="article-thumb" style="background:linear-gradient(135deg,#0b2f3a,#111827);">
+            <svg width="100%" height="100%" viewBox="0 0 300 150"><rect width="300" height="150" fill="none"/><g stroke="#00e5ff" stroke-width="1" opacity="0.5"><circle cx="150" cy="75" r="30" fill="none"/><circle cx="150" cy="75" r="50" fill="none"/><circle cx="150" cy="75" r="4" fill="#00e5ff"/></g></svg>
+          </div>
+          <div class="article-body">
+            <div class="article-meta"><span>RISET</span><span>·</span><span>6 MENIT BACA</span></div>
+            <h3>Bagaimana LLM Mengubah Cara Perusahaan Mengolah Data</h3>
+            <p>Model bahasa besar kini menjadi fondasi otomasi dokumen, ringkasan laporan, dan pencarian internal berbasis makna.</p>
+            <span class="article-link">Baca selengkapnya →</span>
+          </div>
+        </article>
+        <article class="article-card reveal">
+          <div class="article-thumb" style="background:linear-gradient(135deg,#1e1145,#111827);">
+            <svg width="100%" height="100%" viewBox="0 0 300 150"><g stroke="#8b5cf6" stroke-width="1" opacity="0.6"><rect x="110" y="45" width="80" height="60" rx="8" fill="none"/><circle cx="150" cy="75" r="14" fill="none"/></g></svg>
+          </div>
+          <div class="article-body">
+            <div class="article-meta"><span>PANDUAN</span><span>·</span><span>4 MENIT BACA</span></div>
+            <h3>5 Kesalahan Umum Saat Mengimplementasikan Chatbot AI</h3>
+            <p>Dari desain alur percakapan hingga integrasi data — hindari jebakan yang sering membuat proyek chatbot gagal.</p>
+            <span class="article-link">Baca selengkapnya →</span>
+          </div>
+        </article>
+        <article class="article-card reveal">
+          <div class="article-thumb" style="background:linear-gradient(135deg,#0b2f3a,#1e1145);">
+            <svg width="100%" height="100%" viewBox="0 0 300 150"><g stroke="#00e5ff" stroke-width="1" opacity="0.5"><path d="M60 110 L110 60 L160 100 L210 40 L250 70" fill="none"/></g></svg>
+          </div>
+          <div class="article-body">
+            <div class="article-meta"><span>ANALISIS</span><span>·</span><span>7 MENIT BACA</span></div>
+            <h3>Analitik Prediktif: Dari Data Mentah ke Keputusan Bisnis</h3>
+            <p>Studi kasus penerapan model prediktif untuk perencanaan stok dan deteksi risiko pelanggan lebih dini.</p>
+            <span class="article-link">Baca selengkapnya →</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Pertanyaan Umum</div>
+        <h2>Yang Sering Ditanyakan Klien Kami</h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q">Berapa lama waktu implementasi sistem AI? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Rata-rata proyek chatbot atau otomasi sederhana selesai dalam 2–4 minggu, sedangkan sistem AI kustom berskala besar biasanya memerlukan 6–12 minggu tergantung kompleksitas data.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Apakah data perusahaan kami aman? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Ya. Semua data diproses dengan enkripsi end-to-end dan dapat dijalankan di infrastruktur privat Anda sendiri sesuai kebutuhan kepatuhan.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Apakah kami perlu tim teknis internal? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Tidak wajib. Tim kami menyediakan dukungan penuh dari perencanaan hingga pemeliharaan sistem pasca-peluncuran.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Bagaimana skema harga layanan? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Harga disesuaikan dengan cakupan proyek — mulai dari paket chatbot dasar hingga model AI kustom skala enterprise. Konsultasi awal selalu gratis.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Bisakah sistem AI diintegrasikan dengan aplikasi yang sudah ada? <span class="plus">+</span></button>
+          <div class="faq-a"><p>Bisa. Kami merancang API dan konektor khusus agar sistem AI terhubung mulus dengan CRM, ERP, atau aplikasi internal yang sudah Anda gunakan.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="kontak">
+    <div class="wrap contact-grid">
+      <div class="contact-info reveal">
+        <div class="eyebrow">Hubungi Kami</div>
+        <h2>Siap Membangun Sistem AI untuk Bisnis Anda?</h2>
+        <p>Isi formulir di samping dan tim kami akan menghubungi Anda dalam 1x24 jam untuk sesi konsultasi gratis.</p>
+        <div class="contact-detail">📧 <b>halo@neura.ai</b></div>
+        <div class="contact-detail">📞 <b>+62 21 5000 1234</b></div>
+        <div class="contact-detail">📍 <b>Jakarta, Indonesia</b></div>
+      </div>
+      <form id="contact-form" class="reveal" novalidate>
+        <div class="field">
+          <label for="name">Nama Lengkap</label>
+          <input id="name" name="name" type="text" required placeholder="Nama Anda">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="nama@perusahaan.com">
+        </div>
+        <div class="field">
+          <label for="message">Pesan</label>
+          <textarea id="message" name="message" rows="4" required placeholder="Ceritakan kebutuhan AI Anda..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+        <div id="form-msg" class="form-msg ok">Terima kasih! Pesan Anda telah diterima, tim kami akan segera menghubungi Anda.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="logo"><div class="logo-mark"><span></span></div>NEURA.AI</div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>NAVIGASI</h4>
+          <a href="#layanan">Layanan</a>
+          <a href="#artikel">Artikel</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>PERUSAHAAN</h4>
+          <a href="#tentang">Tentang Kami</a>
+          <a href="#kontak">Kontak</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NEURA.AI. Seluruh hak cipta dilindungi.</span>
+      <span class="mono">Dibangun dengan kecerdasan buatan &amp; kepedulian manusia.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<button id="chat-toggle" aria-label="Buka asisten AI">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#03040a" stroke-width="2"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+</button>
+<div id="chat-panel">
+  <div class="chat-head">
+    <div class="chat-dot"></div>
+    <div><b>Asisten NEURA</b><span>Biasanya membalas dalam hitungan detik</span></div>
+  </div>
+  <div class="chat-body" id="chat-body">
+    <div class="msg bot">Halo! 👋 Saya asisten AI NEURA.AI. Ada yang bisa saya bantu seputar layanan kami?</div>
+  </div>
+  <form class="chat-input" id="chat-form">
+    <input type="text" id="chat-text" placeholder="Ketik pesan..." autocomplete="off">
+    <button type="submit" aria-label="Kirim">➤</button>
+  </form>
+</div>
+
+<script>
+// ===== Scroll reveal =====
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+// ===== Card spotlight hover =====
+document.querySelectorAll('[data-tilt]').forEach(card=>{
+  card.addEventListener('mousemove', e=>{
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX-r.left)+'px');
+    card.style.setProperty('--my', (e.clientY-r.top)+'px');
+  });
+});
+
+// ===== FAQ accordion =====
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  q.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight=null;});
+    if(!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight+'px'; }
+  });
+});
+
+// ===== Contact form (client-side demo) =====
+const form = document.getElementById('contact-form');
+const msg = document.getElementById('form-msg');
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  msg.classList.add('show');
+  form.reset();
+  setTimeout(()=>msg.classList.remove('show'), 5000);
+});
+
+// ===== Chatbot =====
+const chatToggle = document.getElementById('chat-toggle');
+const chatPanel = document.getElementById('chat-panel');
+const chatBody = document.getElementById('chat-body');
+const chatForm = document.getElementById('chat-form');
+const chatText = document.getElementById('chat-text');
+
+chatToggle.addEventListener('click', ()=> chatPanel.classList.toggle('open'));
+
+const replies = [
+  { k:['halo','hai','hi','hello'], r:'Halo! Senang bisa membantu. Anda tertarik dengan layanan apa — chatbot, computer vision, atau analitik prediktif?' },
+  { k:['harga','biaya','tarif'], r:'Harga kami disesuaikan dengan cakupan proyek. Isi formulir kontak di bawah agar tim kami bisa memberikan estimasi yang akurat.' },
+  { k:['chatbot'], r:'Layanan Chatbot &amp; Asisten Virtual kami menggunakan NLP untuk memahami konteks percakapan dan bisa diintegrasikan ke WhatsApp maupun website Anda.' },
+  { k:['lama','waktu','durasi'], r:'Implementasi biasanya memakan waktu 2–12 minggu tergantung kompleksitas proyek AI Anda.' },
+  { k:['kontak','hubungi','telepon'], r:'Anda bisa menghubungi kami di halo@neura.ai atau mengisi formulir kontak di bagian bawah halaman ini.' },
+  { k:['terima kasih','makasih','thanks'], r:'Sama-sama! Jangan ragu bertanya lagi jika ada hal lain yang ingin diketahui 😊' },
+];
+function botReply(text){
+  const t = text.toLowerCase();
+  const found = replies.find(r=> r.k.some(k=>t.includes(k)));
+  return found ? found.r : 'Terima kasih atas pertanyaannya. Untuk pembahasan lebih detail, silakan isi formulir kontak agar tim ahli kami dapat membantu langsung.';
+}
+function addMsg(text, cls){
+  const d = document.createElement('div');
+  d.className = 'msg '+cls;
+  d.innerHTML = text;
+  chatBody.appendChild(d);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+chatForm.addEventListener('submit', e=>{
+  e.preventDefault();
+  const val = chatText.value.trim();
+  if(!val) return;
+  addMsg(val,'user');
+  chatText.value='';
+  const typing = document.createElement('div');
+  typing.className='typing';
+  typing.innerHTML='<span></span><span></span><span></span>';
+  chatBody.appendChild(typing);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  setTimeout(()=>{
+    typing.remove();
+    addMsg(botReply(val),'bot');
+  }, 900+Math.random()*500);
+});
+
+// ===== Neural network animated background (canvas) =====
+const canvas = document.getElementById('net-canvas');
+const ctx = canvas.getContext('2d');
+let W,H,points=[];
+function resize(){
+  W = canvas.offsetWidth; H = canvas.offsetHeight;
+  canvas.width = W*devicePixelRatio; canvas.height = H*devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+function initPoints(){
+  const count = Math.min(60, Math.floor(W*H/18000));
+  points = Array.from({length:count},()=>({
+    x:Math.random()*W, y:Math.random()*H,
+    vx:(Math.random()-0.5)*0.35, vy:(Math.random()-0.5)*0.35
+  }));
+}
+function step(){
+  ctx.clearRect(0,0,W,H);
+  points.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>W) p.vx*=-1;
+    if(p.y<0||p.y>H) p.vy*=-1;
+  });
+  for(let i=0;i<points.length;i++){
+    for(let j=i+1;j<points.length;j++){
+      const dx=points[i].x-points[j].x, dy=points[i].y-points[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<130){
+        ctx.strokeStyle = `rgba(0,229,255,${(1-dist/130)*0.25})`;
+        ctx.lineWidth=1;
+        ctx.beginPath(); ctx.moveTo(points[i].x,points[i].y); ctx.lineTo(points[j].x,points[j].y); ctx.stroke();
+      }
+    }
+  }
+  points.forEach(p=>{
+    ctx.fillStyle='rgba(139,92,246,0.7)';
+    ctx.beginPath(); ctx.arc(p.x,p.y,1.8,0,Math.PI*2); ctx.fill();
+  });
+  requestAnimationFrame(step);
+}
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.addEventListener('resize', ()=>{ resize(); initPoints(); });
+resize(); initPoints();
+if(!reduceMotion) requestAnimationFrame(step);
+</script>
+</body>
+</html>
